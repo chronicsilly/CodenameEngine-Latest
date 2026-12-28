@@ -31,17 +31,17 @@ class FunkinParentDisabler extends FlxBasic {
 		@:privateAccess {
 			// tweens
 			__tweens = FlxTween.globalManager._tweens.copy();
-			if (__excludeList != null) {
+			if (__excludeList != null && __excludeList.length != 0) {
 				__tweens.filter(t -> !__excludeList.contains(t));
-				if (__excludeList.length != 0) FlxTween.globalManager._tweens = [for (t in __excludeList) if (t is FlxTween) cast t];
+				FlxTween.globalManager._tweens = [for (t in __excludeList) if (t is FlxTween) cast t];
 			}
 			else FlxTween.globalManager._tweens.resize(0);
 
 			// timers
 			__timers = FlxTimer.globalManager._timers.copy();
-			if (__excludeList != null) {
+			if (__excludeList != null && __excludeList.length != 0) {
 				__timers.filter(t -> !__excludeList.contains(t));
-				if (__excludeList.length != 0) FlxTimer.globalManager._timers = [for (t in __excludeList) if (t is FlxTimer) cast t];
+				FlxTimer.globalManager._timers = [for (t in __excludeList) if (t is FlxTimer) cast t];
 			}
 			else FlxTimer.globalManager._timers.resize(0);
 
